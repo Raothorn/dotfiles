@@ -100,6 +100,9 @@ wk.add({
     { "<leader>lR", vim.lsp.buf.references,      desc = "References" },
 })
 
+vim.keymap.set("n", "ge", function()
+  vim.diagnostic.open_float(nil, { scope = "cursor" })
+end, { desc = "Show diagnostic under cursor" })
 -- ============================================================================
 -- Jumping
 -- ============================================================================

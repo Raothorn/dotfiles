@@ -17,8 +17,23 @@ return {
             { "<leader>;;", "<cmd>CommentToggle<cr>", desc = "Toggle comment", mode = "n" },
             { "<leader>;;", ":'<,'>CommentToggle<cr>", desc = "Toggle comment", mode = "v" },
         },
+        dependencies = {
+            {
+                "JoosepAlviste/nvim-ts-context-commentstring",
+                opts = {
+                    enable_autocmd = false,
+                },
+            },
+        },
         config = function()
-            require('nvim_comment').setup()
+            require('nvim_comment').setup({
+                hook = function()
+                    if vim.bo.filetype == "vue" then
+                        require("ts_context_commentstring.internal")
+                            .update_commentstring()
+                    end
+                end,
+            })
         end,
         opts = {},
     },
