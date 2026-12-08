@@ -18,8 +18,9 @@ return {
 
             luasnip.config.set_config({
                 history = true,
-                updateevents = "TextChanged,TextChangedI",
+                update_events = "TextChanged,TextChangedI",
                 enable_autosnippets = true,
+                store_selection_keys = "<leader>s",
             })
 
 
@@ -29,7 +30,19 @@ return {
                 },
             })
 
-            require("snippets.global")
+            require("luasnip.loaders.from_lua").lazy_load({
+                paths = {
+                    vim.fn.stdpath("config") .. "/luasnippets",
+                },
+                fs_event_providers = {
+                    autocmd = true,
+                    libuv = true,
+                },
+            })
+
+            vim.keymap.set("n", "<leader>se", function()
+                require("luasnip.loaders").edit_snippet_files()
+            end, { desc = "Edit snippets for current filetype" })
 
             cmp.setup({
                 snippet = {

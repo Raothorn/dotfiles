@@ -10,7 +10,7 @@ local function dash_line(args)
     return string.rep("-", #title + 6)
 end
 
-ls.add_snippets("all", {
+return {
     s(
         "ctitle",
         fmt(
@@ -28,4 +28,4 @@ ls.add_snippets("all", {
             }
         )
     ),
-})
+}

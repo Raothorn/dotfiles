@@ -11,8 +11,12 @@
         "path": "./haskell.json"
       },
       {
-        "language": "python"
+        "language": "python",
         "path": "./python.json"
+      },
+      {
+        "language": "lua",
+        "path": "./lua.json"
       }
     ]
   }
