@@ -5,6 +5,7 @@ return {
         dependencies = {
             'L3MON4D3/LuaSnip',
             'saadparwaiz1/cmp_luasnip',
+            'micangl/cmp-vimtex',
 
             -- Adds LSP completion capabilities
             'hrsh7th/cmp-nvim-lsp',
@@ -18,8 +19,9 @@ return {
 
             luasnip.config.set_config({
                 history = true,
-                updateevents = "TextChanged,TextChangedI",
+                update_events = "TextChanged,TextChangedI",
                 enable_autosnippets = true,
+                store_selection_keys = "<leader>s",
             })
 
 
@@ -29,7 +31,19 @@ return {
                 },
             })
 
-            require("snippets.global")
+            require("luasnip.loaders.from_lua").lazy_load({
+                paths = {
+                    vim.fn.stdpath("config") .. "/luasnippets",
+                },
+                fs_event_providers = {
+                    autocmd = true,
+                    libuv = true,
+                },
+            })
+
+            vim.keymap.set("n", "<leader>se", function()
+                require("luasnip.loaders").edit_snippet_files()
+            end, { desc = "Edit snippets for current filetype" })
 
             cmp.setup({
                 snippet = {
@@ -76,6 +90,12 @@ return {
                     { name = "calc" },
                 },
             })
+
+            -- Add VimTeX completion only in LaTeX buffers, keeping the existing
+            -- snippet, LSP, and path sources and all completion mappings.
+            local tex_sources = vim.deepcopy(cmp.get_config().sources)
+            table.insert(tex_sources, 1, { name = "vimtex" })
+            cmp.setup.filetype("tex", { sources = tex_sources })
 
         end
     },

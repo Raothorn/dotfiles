@@ -25,6 +25,8 @@ return {
                 auto_install = false,
                 highlight = {
                     enable = true,
+                    -- VimTeX's syntax powers its math/comment context checks.
+                    disable = { "latex" },
                 },
             })
         end,
