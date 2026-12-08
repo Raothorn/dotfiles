@@ -5,6 +5,7 @@ return {
         dependencies = {
             'L3MON4D3/LuaSnip',
             'saadparwaiz1/cmp_luasnip',
+            'micangl/cmp-vimtex',
 
             -- Adds LSP completion capabilities
             'hrsh7th/cmp-nvim-lsp',
@@ -89,6 +90,12 @@ return {
                     { name = "calc" },
                 },
             })
+
+            -- Add VimTeX completion only in LaTeX buffers, keeping the existing
+            -- snippet, LSP, and path sources and all completion mappings.
+            local tex_sources = vim.deepcopy(cmp.get_config().sources)
+            table.insert(tex_sources, 1, { name = "vimtex" })
+            cmp.setup.filetype("tex", { sources = tex_sources })
 
         end
     },

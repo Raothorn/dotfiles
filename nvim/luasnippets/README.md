@@ -57,3 +57,6 @@ Add pattern triggers and language-specific conditions only when needed.
 
 See the [LuaSnip guide](https://ejmastnak.com/tutorials/vim-latex/luasnip/) and
 `:help luasnip` for more examples.
+
+For LaTeX compilation, PDF preview, completion, and math-context checks, see
+the [VimTeX setup](../README.md#latex).
