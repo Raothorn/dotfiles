@@ -43,30 +43,28 @@ return {
                     ["<Tab>"] = cmp.mapping(function(fallback)
                         if cmp.visible() then
                             cmp.confirm({ select = true })
-                        elseif luasnip.expand_or_jumpable() then
-                            luasnip.expand_or_jump()
                         else
                             fallback()
                         end
                     end, { "i", "s" }),
 
                     ["<S-Tab>"] = cmp.mapping(function(fallback)
-                        if luasnip.jumpable(-1) then
-                            luasnip.jump(-1)
+                        fallback()
+                    end, { "i", "s" }),
+
+                    ["<C-l>"] = cmp.mapping(function(fallback)
+                        if luasnip.locally_jumpable(1) then
+                            luasnip.jump(1)
                         else
                             fallback()
                         end
                     end, { "i", "s" }),
 
-                    ["<C-l>"] = cmp.mapping(function()
-                        if luasnip.jumpable(1) then
-                            luasnip.jump(1)
-                        end
-                    end, { "i", "s" }),
-
-                    ["<C-h>"] = cmp.mapping(function()
-                        if luasnip.jumpable(-1) then
+                    ["<C-h>"] = cmp.mapping(function(fallback)
+                        if luasnip.locally_jumpable(-1) then
                             luasnip.jump(-1)
+                        else
+                            fallback()
                         end
                     end, { "i", "s" }),
                 }),

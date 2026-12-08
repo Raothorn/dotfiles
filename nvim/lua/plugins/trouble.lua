@@ -11,12 +11,24 @@ return {
             },
             {
                 "<leader>ep",
-                "<cmd>Trouble diagnostics previous<cr>",
+                function()
+                    vim.diagnostic.jump({
+                        count = 1,
+                        severity = vim.diagnostic.severity.ERROR,
+                        float = true,
+                    })
+                end,
                 desc = "Previous diagnostic",
             },
             {
                 "<leader>en",
-                "<cmd>Trouble diagnostics next<cr>",
+                function()
+                    vim.diagnostic.jump({
+                        count = 1,
+                        severity = vim.diagnostic.severity.ERROR,
+                        float = true,
+                    })
+                end,
                 desc = "Next diagnostic",
             },
         }
